@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loeriesfontein Community Proposal Development Programme | 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f33;--navy2:#102a43;--blue:#1f6feb;--cyan:#13b5c8;
+  --green:#2da66f;--gold:#d9a441;--red:#d85b5b;--ink:#17202a;
+  --muted:#66788a;--line:#dfe7ee;--soft:#f4f7fa;--white:#fff;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#eef3f7;line-height:1.6}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;line-height:1.15;margin:0 0 14px}
+p{margin:0 0 14px}.muted{color:var(--muted)} .small{font-size:.88rem}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,31,51,.97);border-bottom:1px solid rgba(255,255,255,.1)}
+.navin{max-width:1240px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{color:white;font-weight:800;letter-spacing:.02em}.navlinks{display:flex;gap:16px;flex-wrap:wrap}
+.navlinks a{color:#c9d7e4;text-decoration:none;font-size:.82rem}.navlinks a:hover{color:white}
+.hero{min-height:92vh;background:linear-gradient(135deg,#071827 0%,#0d2c47 58%,#124764 100%);color:white;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-180px;top:-110px;box-shadow:0 0 0 90px rgba(255,255,255,.025),0 0 0 180px rgba(255,255,255,.02)}
+.hero-inner{max-width:1240px;margin:auto;padding:90px 24px;position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;padding:7px 11px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#cfe8f4;margin-bottom:24px}
+.hero h1{font-size:clamp(2.6rem,5vw,5.2rem);max-width:900px}.hero h1 span{color:#5dd3df}
+.hero p{font-size:1.12rem;color:#c7d6e2;max-width:780px}
+.hero-card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px}
+.hero-card .metric{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}.hero-card .metric:last-child{border:0}
+.metric strong{display:block;font-size:1.55rem}.metric span{color:#bfd0dc;font-size:.86rem}
+.section{max-width:1240px;margin:auto;padding:82px 24px}.section.alt{max-width:none;background:white}.section.alt>.inner{max-width:1240px;margin:auto}
+.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;margin-bottom:38px}
+.kicker{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+.section h2{font-size:clamp(2rem,3.2vw,3.25rem);color:var(--navy)}
+.lead{font-size:1.08rem;color:#4f6274}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(22,45,70,.05)}
+.alt .card{background:var(--soft)}
+.card .ico{width:44px;height:44px;border-radius:12px;background:#e9f2ff;color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:1.08rem;color:var(--navy)}.card p{font-size:.93rem;color:var(--muted)}
+.flow{display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding:10px 0 18px}
+.step{min-width:145px;flex:1;background:white;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:16px}
+.step b{display:block;color:var(--navy);font-size:.9rem}.step span{font-size:.75rem;color:var(--muted)}
+.arrow{display:grid;place-items:center;color:#8ba0b2;font-size:1.3rem}
+.callout{background:var(--navy);color:white;border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.callout h3{font-size:1.65rem}.callout p{color:#c6d5e1}
+.quote{font-size:1.18rem;font-weight:600;border-left:4px solid var(--cyan);padding-left:20px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:white;font-size:.82rem}td{font-size:.88rem}tr:last-child td{border-bottom:0}
+.chart{display:flex;align-items:flex-end;gap:18px;height:250px;padding:25px 12px 0;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.barwrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.bar{width:70%;max-width:70px;background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:8px 8px 0 0;min-height:25px}
+.barlabel{font-size:.73rem;text-align:center;color:var(--muted);min-height:40px}.barvalue{font-size:.78rem;font-weight:800;color:var(--navy)}
+.note{font-size:.78rem;color:var(--muted);margin-top:12px}
+.phase{position:relative;padding:22px 22px 22px 70px;background:white;border:1px solid var(--line);border-radius:14px}
+.phase .num{position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font-weight:800}
+.formula{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:30px;background:#edf4fb;border-radius:16px;font-weight:800;color:var(--navy)}
+.formula span{background:white;border:1px solid var(--line);padding:12px 16px;border-radius:10px}.formula b{color:var(--blue);font-size:1.4rem}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#e8f6ef;color:#16704a;font-size:.72rem;font-weight:800}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.time{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--cyan)}
+.time strong{display:block;color:var(--navy);font-size:.84rem}.time span{font-size:.75rem;color:var(--muted)}
+.footer{background:#071827;color:#b9c9d5;padding:55px 24px}.footerin{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.footer h3{color:white}.footer strong{color:white}
+@media(max-width:900px){.hero-inner,.section-head,.callout,.footerin{grid-template-columns:1fr}.g4,.g3{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(3,1fr)}.hero{min-height:auto}.navlinks{display:none}}
+@media(max-width:600px){.g4,.g3,.g2,.timeline{grid-template-columns:1fr}.section{padding:58px 18px}.hero-inner{padding:70px 18px}.hero h1{font-size:2.55rem}}
+@media print{nav{display:none}.hero{min-height:auto}.section{break-inside:avoid;padding:42px 24px}.card,.phase,table{break-inside:avoid}body{background:white}}
+</style>
+
+<style>
+.export-tools{position:fixed;right:22px;bottom:22px;z-index:100;display:flex;gap:10px;flex-wrap:wrap}
+.export-btn{border:0;border-radius:12px;padding:16px 22px;font:700 1rem Inter,Arial,sans-serif;line-height:1.35;cursor:pointer;box-shadow:0 8px 24px rgba(7,24,39,.18);max-width:430px;text-align:left}
+.export-btn.pptx{background:#1f6feb;color:#fff}
+.export-status{position:fixed;right:22px;bottom:78px;z-index:101;background:#071827;color:#fff;padding:10px 14px;border-radius:8px;font-size:.78rem;display:none}
+@media print{.export-tools,.export-status{display:none!important}}
+</style>
+
+</head>
+<body>
+<nav>
+  <div class="navin">
+    <div class="brand">LOERIESFONTEIN 2026/27</div>
+    <div class="navlinks">
+      <a href="#purpose">Purpose</a><a href="#model">Operating Model</a><a href="#workflow">Workflow</a><a href="#detailed-process">Detailed Process</a>
+      <a href="#kpi">Impact KPIs</a><a href="#feasibility">Feasibility</a><a href="#governance">Governance</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Proposed Operational Plan • 2026/2027</div>
+      <h1>Community ideas.<br><span>Evidence-based proposals.</span><br>Sustainable local impact.</h1>
+      <p>Loeriesfontein Community Proposal Development, Project Feasibility Assessment and Liaison Support Programme.</p>
+      <p class="small" style="margin-top:28px"><strong>Submitted by:</strong> Breyton Nicola Philander<br><strong>Proposed capacity:</strong> Proposal Writing and Project Feasibility Assessment Liaison</p>
+    </div>
+    <aside class="hero-card">
+      <div class="metric"><strong>1 Core KPI</strong><span>Overall sustainable community impact</span></div>
+      <div class="metric"><strong>5 Impact Lenses</strong><span>Local jobs • Skills • Youth • Women • Local participation</span></div>
+      <div class="metric"><strong>Clear Authority</strong><span>Infinity retains final approval, funding and implementation decisions</span></div>
+    </aside>
+  </div>
+</header>
+
+<section class="section" id="purpose">
+  <div class="section-head">
+    <div><div class="kicker">01 • Purpose</div><h2>A structured bridge between community ideas and formal assessment.</h2></div>
+    <div class="lead">Community members may understand the problem they want to solve or the opportunity they want to pursue, while lacking the technical support needed to research, cost, structure and present a submission-ready proposal.</div>
+  </div>
+  <div class="grid g4">
+    <div class="card"><div class="ico">✦</div><h3>Clarify the idea</h3><p>Convert an informal concept into a clearly defined project or business opportunity.</p></div>
+    <div class="card"><div class="ico">⌕</div><h3>Test feasibility</h3><p>Assess local demand, costs, skills, infrastructure, compliance and implementation risk.</p></div>
+    <div class="card"><div class="ico">▤</div><h3>Build the proposal</h3><p>Develop structured, evidence-supported and realistic submissions with the applicant.</p></div>
+    <div class="card"><div class="ico">↗</div><h3>Prepare the applicant</h3><p>Help community members explain and defend their own ideas effectively.</p></div>
+  </div>
+</section>
+
+<section class="section alt" id="model"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">02 • Operating Model</div><h2>Clear roles. Community ownership. Independent decision-making.</h2></div>
+    <div class="lead">The programme is designed to strengthen proposals without removing the applicant from the process or confusing facilitation with approval authority.</div>
+  </div>
+  <div class="callout">
+    <div>
+      <h3>Core operating principle</h3>
+      <div class="quote">The community member owns and participates in developing the idea. The Liaison facilitates development, research, feasibility assessment, proposal preparation and communication.</div>
+    </div>
+    <div>
+      <h3>Decision authority</h3>
+      <p>Infinity independently assesses proposals and retains final authority regarding approval, funding, conditions and implementation.</p>
+      <span class="badge">No guarantee of funding or approval</span>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>Community Applicant</h3><p>Owns the idea, provides information, participates in research, reviews the proposal and presents the concept.</p></div>
+    <div class="card"><h3>Proposed Liaison</h3><p>Coordinates intake, confidentiality, research, feasibility assessment, proposal development and presentation preparation.</p></div>
+    <div class="card"><h3>Infinity</h3><p>Defines assistance parameters, conducts its own assessment and retains sole final decision-making authority.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="workflow">
+  <div class="section-head">
+    <div><div class="kicker">03 • Community Access</div><h2>A visible, accessible and auditable pathway.</h2></div>
+    <div class="lead">Community members can approach the Liaison through agreed channels such as telephone, WhatsApp, email, scheduled consultation hours or approved referral structures.</div>
+  </div>
+  <div class="flow">
+    <div class="step"><b>1. Awareness</b><span>Explain scope and expectations</span></div><div class="arrow">→</div>
+    <div class="step"><b>2. Interest</b><span>Community member makes contact</span></div><div class="arrow">→</div>
+    <div class="step"><b>3. Registration</b><span>Open case file and reference</span></div><div class="arrow">→</div>
+    <div class="step"><b>4. NDA</b><span>Protect sensitive information</span></div><div class="arrow">→</div>
+    <div class="step"><b>5. Consultation</b><span>Walk through the idea</span></div><div class="arrow">→</div>
+    <div class="step"><b>6. Screening</b><span>Initial feasibility check</span></div>
+  </div>
+  <div class="flow">
+    <div class="step"><b>7. Research</b><span>Market, costs and constraints</span></div><div class="arrow">→</div>
+    <div class="step"><b>8. Impact</b><span>Assess community KPIs</span></div><div class="arrow">→</div>
+    <div class="step"><b>9. Proposal</b><span>Draft with applicant input</span></div><div class="arrow">→</div>
+    <div class="step"><b>10. Review</b><span>Applicant verifies submission</span></div><div class="arrow">→</div>
+    <div class="step"><b>11. Present</b><span>Prepare direct engagement</span></div><div class="arrow">→</div>
+    <div class="step"><b>12. Decision</b><span>Infinity assessment and outcome</span></div>
+  </div>
+</section>
+
+
+<section class="section" id="detailed-process">
+  <div class="section-head">
+    <div><div class="kicker">03A • Detailed Process</div><h2>How a community idea moves from first contact to a formal decision.</h2></div>
+    <div class="lead">The process is deliberately participatory. The Liaison does not simply receive an idea and write a proposal in isolation. Each stage develops the applicant's idea, tests its realism and prepares both the proposal and the applicant for formal assessment.</div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="ico">1</div><h3>Community awareness and realistic expectations</h3>
+      <p>Before intake begins, the community should receive clear information on the purpose of the programme, who may apply, how appointments are arranged, what assistance is available, what applicants must contribute, and the fact that submission does not guarantee approval or funding.</p>
+      <p>Infinity's proposed level and forms of assistance should be communicated as clearly as possible so that applicants understand the boundaries within which ideas should be developed.</p>
+    </div>
+    <div class="card">
+      <div class="ico">2</div><h3>Expression of interest and case registration</h3>
+      <p>A community member approaches the Liaison through an agreed channel. The applicant and project idea are registered, a unique reference number is created and a structured case file is opened.</p>
+      <p>This creates an auditable record from first contact through research, drafting, submission, feedback and final outcome.</p>
+    </div>
+    <div class="card">
+      <div class="ico">3</div><h3>Confidentiality before detailed disclosure</h3>
+      <p>Before commercially sensitive or confidential details are discussed, a Non-Disclosure Agreement is concluded between the Liaison and the applicant. This is intended to give community members confidence to explain their ideas openly.</p>
+      <p>Where information must later be submitted to Infinity, a separate consent-to-share process should govern that disclosure. An NDA with the Liaison should not be represented as automatically binding Infinity unless Infinity is formally a party to it.</p>
+    </div>
+    <div class="card">
+      <div class="ico">4</div><h3>Initial idea consultation</h3>
+      <p>The applicant explains what they want to establish, the problem or opportunity identified, who the intended customers or beneficiaries are, what resources and experience they already have, what assistance they believe is required and how the project could create sustainable community benefit.</p>
+      <p>The objective is to translate an informal idea into a clearer project concept without taking ownership of the idea away from the applicant.</p>
+    </div>
+    <div class="card">
+      <div class="ico">5</div><h3>Preliminary feasibility screening</h3>
+      <p>Before extensive research and drafting, the concept is screened for local relevance, community impact, affordability, sustainability, applicant capacity, market feasibility, technical feasibility and compliance feasibility.</p>
+      <p>An idea that is not immediately feasible does not necessarily have to be rejected. It may be redesigned, scaled down, phased or strengthened.</p>
+    </div>
+    <div class="card">
+      <div class="ico">6</div><h3>Structured feasibility research</h3>
+      <p>Projects that pass preliminary screening enter a research period proportionate to their complexity and value. Research may examine local demand, competitors, service gaps, infrastructure, logistics, labour, specialised skills, suppliers, equipment costs, operating expenditure, revenue potential, regulatory obligations and implementation risks.</p>
+      <p>The purpose is to establish enough evidence to determine whether the project is realistic and how it should be structured.</p>
+    </div>
+    <div class="card">
+      <div class="ico">7</div><h3>Community-impact assessment</h3>
+      <p>The primary KPI is overall sustainable community impact. Each proposal is considered through measurable sub-categories including local employment, skills development, youth employment, female employment, local economic participation and long-term sustainability.</p>
+      <p>The assessment should consider both the number of opportunities created and the quality and durability of those opportunities.</p>
+    </div>
+    <div class="card">
+      <div class="ico">8</div><h3>Affordability, quotations and value for impact</h3>
+      <p>Start-up costs are assessed against the level of assistance Infinity is able or willing to provide and against the sustainable impact expected from the investment. Supporting quotations should be sourced where appropriate to validate equipment, material and service costs.</p>
+      <p>Where costs are disproportionate, alternatives may include reduced initial scale, phased procurement, leasing, shared infrastructure, applicant contributions, local procurement, co-funding, joint ventures or outsourcing.</p>
+    </div>
+    <div class="card">
+      <div class="ico">9</div><h3>Compliance and delivery structure</h3>
+      <p>Relevant registration, municipal, safety, insurance, professional certification, Red Seal, contractor, environmental and technical requirements should be identified as early as reasonably possible.</p>
+      <p>Where the applicant does not hold required specialised qualifications, a compliant structure may include appropriately qualified employees, joint ventures, subcontracting, outsourcing, mentorship or skills-transfer arrangements.</p>
+    </div>
+    <div class="card">
+      <div class="ico">10</div><h3>Proposal development with the applicant</h3>
+      <p>Once sufficient evidence has been collected, the proposal is developed with the applicant. It may include the project rationale, objectives, market findings, operating model, implementation plan, community-impact indicators, employment projections, sustainability strategy, compliance requirements, risks, budget and supporting quotations.</p>
+      <p>The applicant must review the proposal and confirm the accuracy of the information before formal submission.</p>
+    </div>
+    <div class="card">
+      <div class="ico">11</div><h3>Preparation for direct engagement</h3>
+      <p>Where Infinity's process permits, the applicant should participate directly in presentations or clarification meetings. The Liaison assists the applicant to structure the explanation, understand the budget and implementation plan, identify likely questions and communicate complex ideas more effectively.</p>
+      <p>The applicant remains the primary owner and advocate of the proposal.</p>
+    </div>
+    <div class="card">
+      <div class="ico">12</div><h3>Submission, assessment and final decision</h3>
+      <p>The proposal is submitted through the process determined by Infinity. Infinity may request additional information, amendments, due diligence, quotations, clarification or phased implementation.</p>
+      <p>Infinity retains full authority to approve, conditionally approve, partially approve, request changes or decline a proposal. The Liaison may support clarification but does not hold final decision-making authority.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="responsibilities"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">03B • Responsibility Matrix</div><h2>What each party contributes throughout the process.</h2></div>
+    <div class="lead">The arrangement works only when the responsibilities of the applicant, the Liaison and Infinity are understood in advance.</div>
+  </div>
+  <table>
+    <thead><tr><th>Process area</th><th>Community applicant</th><th>Proposed Liaison</th><th>Infinity</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Idea ownership</strong></td><td>Owns and explains the concept.</td><td>Clarifies and structures the concept.</td><td>Considers the concept independently.</td></tr>
+      <tr><td><strong>Research</strong></td><td>Provides local knowledge and required information.</td><td>Coordinates feasibility, market, cost and compliance research.</td><td>May conduct additional due diligence.</td></tr>
+      <tr><td><strong>Proposal</strong></td><td>Participates, reviews and confirms accuracy.</td><td>Provides technical drafting and development support.</td><td>Defines submission and assessment requirements.</td></tr>
+      <tr><td><strong>Presentation</strong></td><td>Explains and advocates for the proposal.</td><td>Prepares and supports effective communication.</td><td>Questions, assesses and requests clarification.</td></tr>
+      <tr><td><strong>Decision</strong></td><td>No approval authority.</td><td>No approval or funding authority.</td><td>Retains final approval, funding and implementation authority.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="section" id="case-file">
+  <div class="section-head">
+    <div><div class="kicker">09A • Case Management</div><h2>Every proposal should leave a clear documentary trail.</h2></div>
+    <div class="lead">A standard case file supports continuity, accountability, confidentiality and programme-level reporting.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Intake records</h3><p>Registration form, contact details, project reference number, signed NDA and consent-to-share documentation.</p></div>
+    <div class="card"><h3>Assessment records</h3><p>Consultation notes, preliminary screening, feasibility research, market research, compliance review and impact assessment.</p></div>
+    <div class="card"><h3>Submission records</h3><p>Quotations, budgets, proposal drafts, applicant sign-off, final submission, clarification requests, feedback and outcome.</p></div>
+  </div>
+</section>
+
+<section class="section alt" id="documents"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">11 • Operational Toolkit</div><h2>Standard documents required before implementation.</h2></div>
+    <div class="lead">Consistent templates create a transparent and repeatable process rather than an informal, case-by-case system.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Community intake</h3><p>Programme information notice, expression of interest form, applicant registration form, NDA and consent-to-share form.</p></div>
+    <div class="card"><h3>Assessment</h3><p>Initial idea assessment, preliminary feasibility screening tool, feasibility template, community-impact tool and KPI framework.</p></div>
+    <div class="card"><h3>Development & control</h3><p>Compliance checklist, affordability template, quotation register, proposal template, applicant sign-off, submission register and outcome register.</p></div>
+  </div>
+</div></section>
+
+<section class="section alt" id="kpi"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">04 • Primary KPI</div><h2>Overall sustainable community impact.</h2></div>
+    <div class="lead">The programme should assess both the scale of projected benefits and whether those benefits are realistic, durable and proportionate to the investment required.</div>
+  </div>
+  <div class="grid g2">
+    <div>
+      <table>
+        <thead><tr><th>Impact area</th><th>What should be measured</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Local employment</strong></td><td>Number of Loeriesfontein residents expected to obtain work.</td></tr>
+          <tr><td><strong>Skills development</strong></td><td>Meaningful training, mentorship and practical skills transfer.</td></tr>
+          <tr><td><strong>Youth employment</strong></td><td>Employment and economic opportunities created for local youth.</td></tr>
+          <tr><td><strong>Female employment</strong></td><td>Employment and economic opportunities created for local women.</td></tr>
+          <tr><td><strong>Local participation</strong></td><td>Use of local suppliers, contractors, services and labour.</td></tr>
+          <tr><td><strong>Sustainability</strong></td><td>Ability to continue beyond initial support.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Illustrative impact profile</h3>
+      <p class="muted small">Example visual only — actual proposal scores would be evidence-based.</p>
+      <div class="chart">
+        <div class="barwrap"><div class="barvalue">85</div><div class="bar" style="height:85%"></div><div class="barlabel">Local jobs</div></div>
+        <div class="barwrap"><div class="barvalue">78</div><div class="bar" style="height:78%"></div><div class="barlabel">Skills</div></div>
+        <div class="barwrap"><div class="barvalue">72</div><div class="bar" style="height:72%"></div><div class="barlabel">Youth</div></div>
+        <div class="barwrap"><div class="barvalue">68</div><div class="bar" style="height:68%"></div><div class="barlabel">Women</div></div>
+        <div class="barwrap"><div class="barvalue">82</div><div class="bar" style="height:82%"></div><div class="barlabel">Sustainability</div></div>
+      </div>
+      <div class="note">Illustrative index: 0–100. Not a proposed final weighting or actual programme result.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="feasibility">
+  <div class="section-head">
+    <div><div class="kicker">05 • Feasibility</div><h2>Research before extensive drafting.</h2></div>
+    <div class="lead">The depth of research should match the complexity and value of the proposed project. Fundamental affordability, market, compliance or implementation constraints should be identified early.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Market & local relevance</h3><p>Demand, competitors, service gaps, target customers and beneficiaries.</p></div>
+    <div class="card"><h3>Operational feasibility</h3><p>Infrastructure, logistics, labour, specialised skills, suppliers and implementation capacity.</p></div>
+    <div class="card"><h3>Financial feasibility</h3><p>Start-up expenditure, operating costs, quotations, revenue potential and sustainability.</p></div>
+    <div class="card"><h3>Compliance</h3><p>Registration, licences, safety, professional certification, Red Seal and sector requirements.</p></div>
+    <div class="card"><h3>Delivery structure</h3><p>Joint ventures, qualified personnel, subcontracting, outsourcing and skills transfer where appropriate.</p></div>
+    <div class="card"><h3>Risk</h3><p>Identify material implementation risks and practical mitigation measures before submission.</p></div>
+  </div>
+  <div class="formula" style="margin-top:26px">
+    <span>Start-up Cost</span><b>→</b><span>Community Impact</span><b>→</b><span>Sustainability</span><b>→</b><span>Implementation Risk</span><b>→</b><span>Value for Investment</span>
+  </div>
+</section>
+
+<section class="section alt"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">06 • Gradual Development</div><h2>Start realistically. Prove viability. Scale responsibly.</h2></div>
+    <div class="lead">Projects should not automatically seek the maximum possible start-up investment. Phased implementation can reduce risk and connect future support to demonstrated performance.</div>
+  </div>
+  <div class="grid g4">
+    <div class="phase"><div class="num">1</div><h3>Minimum viable establishment</h3><p>Begin with the minimum resources required to operate and demonstrate viability.</p></div>
+    <div class="phase"><div class="num">2</div><h3>Operational stabilisation</h3><p>Establish systems, test demand and begin measurable community participation.</p></div>
+    <div class="phase"><div class="num">3</div><h3>Growth & skills</h3><p>Expand based on performance while increasing employment and development opportunities.</p></div>
+    <div class="phase"><div class="num">4</div><h3>Long-term sustainability</h3><p>Strengthen financial independence and reduce dependence on continued external support.</p></div>
+  </div>
+</div></section>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="kicker">07 • Applicant Participation</div><h2>The proposal remains the applicant's proposal.</h2></div>
+    <div class="lead">Applicants should participate throughout the process rather than handing over an idea and expecting the entire submission to be developed independently.</div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Applicant responsibilities</h3>
+      <table>
+        <tbody>
+          <tr><td>Attend scheduled meetings</td><td>Explain the idea and answer feasibility questions</td></tr>
+          <tr><td>Provide accurate information</td><td>Supply required supporting documents</td></tr>
+          <tr><td>Participate in research</td><td>Assist with suppliers and quotations where appropriate</td></tr>
+          <tr><td>Review proposal drafts</td><td>Confirm accuracy, budget and implementation plan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Direct engagement with Infinity</h3>
+      <p>Where permitted by Infinity's assessment process, applicants should be prepared to participate directly in presentations or clarification sessions.</p>
+      <p>The Liaison can help structure the explanation, prepare key discussion points, identify likely questions and support clear communication of technical or complex ideas.</p>
+      <span class="badge">Applicant remains primary owner and advocate</span>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="governance"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">08 • Governance & Security</div><h2>Confidence for applicants. Clarity for all parties.</h2></div>
+    <div class="lead">The programme requires transparent rules on confidentiality, information sharing, conflicts of interest, reporting and the limits of the Liaison's authority.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Non-Disclosure Agreement</h3><p>An NDA between the Liaison and each applicant should precede disclosure of detailed confidential or commercially sensitive information.</p></div>
+    <div class="card"><h3>Consent to Share</h3><p>Formal consent should govern the sharing of proposal information with Infinity during submission and assessment.</p></div>
+    <div class="card"><h3>Service Level Agreement</h3><p>The engagement should define scope, deliverables, remuneration, confidentiality, reporting, conflicts, information management and limits of authority.</p></div>
+  </div>
+  <div style="margin-top:26px">
+    <table>
+      <thead><tr><th>Must be defined before community intake</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Types of projects and strategic priorities</td><td>Prevents applicants from developing proposals outside the intended scope.</td></tr>
+        <tr><td>Forms and level of assistance</td><td>Clarifies what Infinity may support and what the applicant must contribute.</td></tr>
+        <tr><td>Affordability parameters</td><td>Encourages realistic budgets and appropriately scaled proposals.</td></tr>
+        <tr><td>Eligibility and required documentation</td><td>Reduces avoidable delays and incomplete submissions.</td></tr>
+        <tr><td>Assessment and decision process</td><td>Manages expectations and preserves Infinity's independent authority.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="kicker">09 • Indicative Timeline</div><h2>A disciplined case-management cycle.</h2></div>
+    <div class="lead">Actual timing should depend on project complexity, information availability and Infinity's internal assessment process.</div>
+  </div>
+  <div class="timeline">
+    <div class="time"><strong>1–3 working days</strong><span>Registration and appointment</span></div>
+    <div class="time"><strong>Week 1</strong><span>NDA, consultation and screening</span></div>
+    <div class="time"><strong>Weeks 1–3</strong><span>Feasibility research</span></div>
+    <div class="time"><strong>Weeks 2–3</strong><span>Compliance and budget assessment</span></div>
+    <div class="time"><strong>Weeks 3–4</strong><span>Proposal drafting and applicant review</span></div>
+    <div class="time"><strong>Week 5 onward</strong><span>Presentation, submission and Infinity assessment</span></div>
+  </div>
+</section>
+
+<section class="section alt"><div class="inner">
+  <div class="section-head">
+    <div><div class="kicker">10 • Programme Monitoring</div><h2>Measure the pipeline as well as the outcomes.</h2></div>
+    <div class="lead">Programme-level reporting can show whether the liaison function is improving participation, proposal quality and the projected local development pipeline.</div>
+  </div>
+  <div class="grid g4">
+    <div class="card"><h3>Access</h3><p>Community members assisted, ideas registered and consultations completed.</p></div>
+    <div class="card"><h3>Development</h3><p>Feasibility assessments completed and proposals developed or redesigned.</p></div>
+    <div class="card"><h3>Submission</h3><p>Proposals submitted, applicants presented and outcomes recorded.</p></div>
+    <div class="card"><h3>Projected impact</h3><p>Local jobs, youth opportunities, female employment and skills-development opportunities.</p></div>
+  </div>
+</div></section>
+
+<section class="section">
+  <div class="callout">
+    <div>
+      <div class="kicker" style="color:#5dd3df">Proposed implementation</div>
+      <h3>Begin with alignment, then launch a controlled intake process.</h3>
+      <p>Agree on the liaison function, define Infinity's assistance parameters, finalise eligibility and assessment criteria, conclude the SLA, develop standard templates, communicate expectations and then open community intake.</p>
+    </div>
+    <div>
+      <h3>Operational readiness</h3>
+      <p>The proposed services build on existing experience in proposal writing, tender applications, tender readiness, market research, funding applications, quotation sourcing and business-development support.</p>
+      <p><strong>Final approval, funding and implementation remain with Infinity.</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footerin">
+    <div><h3>Loeriesfontein Community Proposal Development Programme</h3><p>Proposed for the 2026/2027 financial year proposal submission period.</p></div>
+    <div><p><strong>Submitted by:</strong> Breyton Nicola Philander</p><p><strong>Proposed capacity:</strong> Proposal Writing and Project Feasibility Assessment Liaison</p></div>
+  </div>
+</footer>
+
+<div class="export-tools">
+  
+  <button class="export-btn pptx" onclick="exportPPTX()">Mr Cecil, click here to download the presentation as a PowerPoint file.</button>
+</div>
+<div class="export-status" id="exportStatus"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script>
+
+function status(msg){
+  const el=document.getElementById('exportStatus');
+  el.textContent=msg; el.style.display='block';
+  setTimeout(()=>el.style.display='none',5000);
+}
+
+async function exportPPTX(){
+  if(typeof PptxGenJS==='undefined'){
+    status('PowerPoint library could not load. Check your internet connection and try again.');
+    return;
+  }
+  status('Generating editable PowerPoint...');
+  const pptx=new PptxGenJS();
+  pptx.layout='LAYOUT_WIDE';
+  pptx.author='Breyton Nicola Philander';
+  pptx.subject='Loeriesfontein Community Proposal Development Programme';
+  pptx.title='Loeriesfontein Community Proposal Development Programme 2026/2027';
+  pptx.company='Loeriesfontein';
+  pptx.lang='en-ZA';
+  pptx.theme={
+    headFontFace:'Aptos Display',
+    bodyFontFace:'Aptos',
+    lang:'en-ZA'
+  };
+
+  const C={navy:'0B1F33',navy2:'102A43',blue:'1F6FEB',cyan:'13B5C8',green:'2DA66F',gold:'D9A441',ink:'17202A',muted:'66788A',line:'DFE7EE',soft:'F4F7FA',white:'FFFFFF'};
+  const W=13.333,H=7.5;
+
+  function base(slide,kicker,title,subtitle){
+    slide.background={color:C.white};
+    slide.addShape(pptx.ShapeType.rect,{x:0,y:0,w:W,h:.18,fill:{color:C.cyan},line:{color:C.cyan}});
+    slide.addText(kicker.toUpperCase(),{x:.65,y:.42,w:4.8,h:.25,fontFace:'Aptos',fontSize:9,bold:true,color:C.blue,charSpacing:1.3,margin:0});
+    slide.addText(title,{x:.65,y:.78,w:12,h:.75,fontFace:'Aptos Display',fontSize:25,bold:true,color:C.navy,margin:0,breakLine:false,fit:'shrink'});
+    if(subtitle) slide.addText(subtitle,{x:.67,y:1.62,w:11.8,h:.5,fontSize:11,color:C.muted,margin:0,fit:'shrink'});
+  }
+  function footer(slide,n){
+    slide.addText('LOERIESFONTEIN COMMUNITY PROPOSAL DEVELOPMENT PROGRAMME  •  2026/2027',{x:.65,y:7.12,w:10.8,h:.18,fontSize:7,color:'8496A6',charSpacing:.4,margin:0});
+    slide.addText(String(n).padStart(2,'0'),{x:12.1,y:7.08,w:.55,h:.2,fontSize:8,bold:true,color:C.navy,align:'right',margin:0});
+  }
+  function card(slide,x,y,w,h,title,body,num){
+    slide.addShape(pptx.ShapeType.roundRect,{x,y,w,h,rectRadius:.08,fill:{color:C.soft},line:{color:C.line,width:1}});
+    if(num!==undefined){
+      slide.addShape(pptx.ShapeType.ellipse,{x:x+.22,y:y+.2,w:.38,h:.38,fill:{color:C.navy},line:{color:C.navy}});
+      slide.addText(String(num),{x:x+.22,y:y+.285,w:.38,h:.12,fontSize:8,bold:true,color:C.white,align:'center',margin:0});
+    }
+    slide.addText(title,{x:x+.22+(num!==undefined?.48:0),y:y+.2,w:w-.44-(num!==undefined?.48:0),h:.35,fontSize:12,bold:true,color:C.navy,margin:0,fit:'shrink'});
+    slide.addText(body,{x:x+.22,y:y+.72,w:w-.44,h:h-.9,fontSize:9.2,color:C.muted,breakLine:false,margin:.02,fit:'shrink',valign:'top'});
+  }
+  function titleSlide(){
+    const s=pptx.addSlide(); s.background={color:'071827'};
+    s.addShape(pptx.ShapeType.ellipse,{x:10.2,y:-1.2,w:5.3,h:5.3,fill:{color:'0D2C47',transparency:20},line:{color:'31516A',transparency:55}});
+    s.addText('PROPOSED OPERATIONAL PLAN  •  2026/2027',{x:.75,y:.75,w:5.5,h:.3,fontSize:10,bold:true,color:'CFE8F4',charSpacing:1.5,margin:0});
+    s.addText('Community ideas.\nEvidence-based proposals.\nSustainable local impact.',{x:.75,y:1.35,w:8.4,h:2.5,fontSize:34,bold:true,color:C.white,margin:0,breakLine:false,fit:'shrink'});
+    s.addText('Loeriesfontein Community Proposal Development, Project Feasibility Assessment and Liaison Support Programme.',{x:.78,y:4.25,w:7.8,h:.75,fontSize:15,color:'C7D6E2',margin:0,fit:'shrink'});
+    s.addText('Submitted by: Breyton Nicola Philander\nProposed capacity: Proposal Writing and Project Feasibility Assessment Liaison',{x:.78,y:5.55,w:7.5,h:.65,fontSize:10,color:'BFD0DC',margin:0});
+    s.addShape(pptx.ShapeType.roundRect,{x:9.25,y:1.45,w:3.2,h:3.85,fill:{color:'102A43',transparency:10},line:{color:'31516A'}});
+    s.addText('1 CORE KPI',{x:9.65,y:1.9,w:2.4,h:.3,fontSize:16,bold:true,color:C.white,align:'center',margin:0});
+    s.addText('Overall sustainable\ncommunity impact',{x:9.65,y:2.35,w:2.4,h:.55,fontSize:10,color:'BFD0DC',align:'center',margin:0});
+    s.addText('5 IMPACT LENSES',{x:9.65,y:3.25,w:2.4,h:.3,fontSize:16,bold:true,color:C.cyan,align:'center',margin:0});
+    s.addText('Local jobs • Skills • Youth\nWomen • Local participation',{x:9.5,y:3.7,w:2.7,h:.55,fontSize:9.5,color:'BFD0DC',align:'center',margin:0});
+    s.addText('FINAL AUTHORITY: INFINITY',{x:9.45,y:4.75,w:2.8,h:.3,fontSize:10,bold:true,color:C.white,align:'center',margin:0});
+  }
+
+  titleSlide();
+  let n=2;
+
+  let s=pptx.addSlide(); base(s,'01 • Purpose','A structured bridge between community ideas and formal assessment.','Community members may understand the opportunity they want to pursue while lacking the technical support needed to research, cost, structure and present a submission-ready proposal.');
+  card(s,.65,2.35,2.9,3.45,'Clarify the idea','Convert an informal concept into a clearly defined project or business opportunity.');
+  card(s,3.7,2.35,2.9,3.45,'Test feasibility','Assess local demand, costs, skills, infrastructure, compliance and implementation risk.');
+  card(s,6.75,2.35,2.9,3.45,'Build the proposal','Develop structured, evidence-supported and realistic submissions with the applicant.');
+  card(s,9.8,2.35,2.9,3.45,'Prepare the applicant','Help community members explain and defend their own ideas effectively.'); footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'02 • Operating Model','Clear roles. Community ownership. Independent decision-making.','The programme strengthens proposals without removing the applicant from the process or confusing facilitation with approval authority.');
+  card(s,.65,2.25,3.8,3.55,'Community Applicant','Owns the idea, provides information, participates in research, reviews the proposal and presents the concept.');
+  card(s,4.77,2.25,3.8,3.55,'Proposed Liaison','Coordinates intake, confidentiality, research, feasibility assessment, proposal development and presentation preparation.');
+  card(s,8.89,2.25,3.8,3.55,'Infinity','Defines assistance parameters, conducts its own assessment and retains sole final decision-making authority.');
+  s.addText('No guarantee of funding or approval',{x:4.75,y:6.1,w:3.85,h:.32,fontSize:11,bold:true,color:C.green,align:'center',margin:0}); footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'03 • Community Access','A visible, accessible and auditable pathway.','Community members can approach the Liaison through agreed channels such as telephone, WhatsApp, email, scheduled consultation hours or approved referral structures.');
+  const stages=['Awareness','Interest','Registration','NDA','Consultation','Screening','Research','Impact','Proposal','Review','Present','Decision'];
+  stages.forEach((t,i)=>{const row=i<6?0:1, col=i%6; const x=.55+col*2.1,y=2.25+row*2.05; card(s,x,y,1.82,1.45,t,['Explain scope','Make contact','Open case file','Protect information','Walk through idea','Initial feasibility','Market & costs','Assess KPIs','Draft together','Verify submission','Prepare engagement','Infinity outcome'][i],i+1);});
+  footer(s,n++);
+
+  const detailed=[
+    ['Community awareness and realistic expectations','Explain programme purpose, eligibility, available assistance, applicant responsibilities, affordability parameters and the fact that submission does not guarantee approval or funding.'],
+    ['Expression of interest and case registration','Register the applicant and project idea, create a unique reference number and open an auditable case file from first contact through final outcome.'],
+    ['Confidentiality before detailed disclosure','Conclude an NDA between the Liaison and applicant before sensitive disclosure. Use a separate consent-to-share process for information submitted to Infinity.'],
+    ['Initial idea consultation','Explore the project, problem or opportunity, customers or beneficiaries, existing resources, experience, required assistance and expected sustainable community benefit.'],
+    ['Preliminary feasibility screening','Screen local relevance, impact, affordability, sustainability, applicant capacity, market feasibility, technical feasibility and compliance feasibility.'],
+    ['Structured feasibility research','Research demand, competitors, service gaps, infrastructure, logistics, labour, specialised skills, suppliers, costs, revenue potential, regulation and implementation risk.'],
+    ['Community-impact assessment','Assess overall sustainable community impact through local employment, skills development, youth employment, female employment, local participation and sustainability.'],
+    ['Affordability, quotations and value for impact','Validate costs through quotations where appropriate and compare start-up cost with available assistance, expected impact and sustainability. Consider scaling, phasing, leasing, co-funding or shared infrastructure.'],
+    ['Compliance and delivery structure','Identify registrations, licences, safety, insurance, professional certification, Red Seal and technical requirements. Consider qualified staff, JVs, subcontracting, outsourcing, mentorship or skills transfer.'],
+    ['Proposal development with the applicant','Develop the rationale, objectives, research findings, operating model, implementation plan, impact indicators, employment projections, sustainability strategy, compliance, risks and budget with applicant review.'],
+    ['Preparation for direct engagement','Prepare the applicant to explain the idea, budget and implementation plan, answer likely questions and communicate complex aspects effectively. The applicant remains the primary advocate.'],
+    ['Submission, assessment and final decision','Submit through Infinity’s defined process. Infinity may request clarification, due diligence or changes and retains full authority to approve, conditionally approve, partially approve or decline.']
+  ];
+  for(let k=0;k<detailed.length;k+=2){
+    s=pptx.addSlide(); base(s,'03A • Detailed Process',`Stages ${k+1}–${Math.min(k+2,12)} of 12`, 'Each stage develops the applicant’s idea, tests its realism and prepares both the proposal and the applicant for formal assessment.');
+    card(s,.75,2.25,5.85,3.95,detailed[k][0],detailed[k][1],k+1);
+    if(detailed[k+1]) card(s,6.75,2.25,5.85,3.95,detailed[k+1][0],detailed[k+1][1],k+2);
+    footer(s,n++);
+  }
+
+  s=pptx.addSlide(); base(s,'04 • Primary KPI','Overall sustainable community impact.','Assess both the scale of projected benefits and whether those benefits are realistic, durable and proportionate to the investment required.');
+  const impacts=[['Local employment','Loeriesfontein residents expected to obtain work'],['Skills development','Training, mentorship and practical skills transfer'],['Youth employment','Employment and economic opportunities for local youth'],['Female employment','Employment and economic opportunities for local women'],['Local participation','Use of local suppliers, contractors, services and labour'],['Sustainability','Ability to continue beyond initial support']];
+  impacts.forEach((a,i)=>card(s,.65+(i%3)*4.15,2.15+Math.floor(i/3)*2.05,3.8,1.65,a[0],a[1]));
+  footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'05 • Feasibility','Research before extensive drafting.','The depth of research should match project complexity and value. Fundamental affordability, market, compliance or implementation constraints should be identified early.');
+  const feas=[['Market & local relevance','Demand, competitors, service gaps, customers and beneficiaries.'],['Operational feasibility','Infrastructure, logistics, labour, skills, suppliers and implementation capacity.'],['Financial feasibility','Start-up expenditure, operating costs, quotations, revenue and sustainability.'],['Compliance','Registration, licences, safety, professional certification, Red Seal and sector requirements.'],['Delivery structure','Joint ventures, qualified personnel, subcontracting, outsourcing and skills transfer.'],['Risk','Material implementation risks and practical mitigation measures.']];
+  feas.forEach((a,i)=>card(s,.65+(i%3)*4.15,2.15+Math.floor(i/3)*2.05,3.8,1.65,a[0],a[1]));
+  footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'06 • Gradual Development','Start realistically. Prove viability. Scale responsibly.','Projects should not automatically seek the maximum possible start-up investment. Phased implementation can reduce risk and connect future support to demonstrated performance.');
+  const phases=[['Minimum viable establishment','Begin with the minimum resources required to operate and demonstrate viability.'],['Operational stabilisation','Establish systems, test demand and begin measurable community participation.'],['Growth & skills','Expand based on performance while increasing employment and development opportunities.'],['Long-term sustainability','Strengthen financial independence and reduce dependence on continued external support.']];
+  phases.forEach((a,i)=>card(s,.65+i*3.05,2.35,2.75,3.6,a[0],a[1],i+1)); footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'07 • Applicant Participation','The proposal remains the applicant’s proposal.','Applicants participate throughout the process rather than handing over an idea and expecting the entire submission to be developed independently.');
+  card(s,.7,2.25,5.8,3.8,'Applicant responsibilities','Attend scheduled meetings; explain the idea and answer feasibility questions; provide accurate information and supporting documents; participate in research and quotations where appropriate; review proposal drafts; confirm the budget and implementation plan.');
+  card(s,6.8,2.25,5.8,3.8,'Direct engagement with Infinity','Where permitted, applicants should participate directly in presentations or clarification sessions. The Liaison helps structure the explanation, prepare discussion points, identify likely questions and support clear communication. The applicant remains the primary owner and advocate.');
+  footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'08 • Governance & Security','Confidence for applicants. Clarity for all parties.','Transparent rules are required on confidentiality, information sharing, conflicts of interest, reporting and the limits of the Liaison’s authority.');
+  card(s,.65,2.2,3.8,3.5,'Non-Disclosure Agreement','An NDA between the Liaison and each applicant should precede disclosure of detailed confidential or commercially sensitive information.');
+  card(s,4.77,2.2,3.8,3.5,'Consent to Share','Formal consent should govern the sharing of proposal information with Infinity during submission and assessment.');
+  card(s,8.89,2.2,3.8,3.5,'Service Level Agreement','Define scope, deliverables, remuneration, confidentiality, reporting, conflicts, information management and limits of authority.');
+  footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'09 • Indicative Timeline','A disciplined case-management cycle.','Actual timing should depend on project complexity, information availability and Infinity’s internal assessment process.');
+  const times=[['1–3 working days','Registration and appointment'],['Week 1','NDA, consultation and screening'],['Weeks 1–3','Feasibility research'],['Weeks 2–3','Compliance and budget assessment'],['Weeks 3–4','Proposal drafting and applicant review'],['Week 5 onward','Presentation, submission and Infinity assessment']];
+  times.forEach((a,i)=>card(s,.55+i*2.1,2.35,1.82,3.3,a[0],a[1],i+1)); footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'10 • Programme Monitoring','Measure the pipeline as well as the outcomes.','Programme-level reporting can show whether the liaison function is improving participation, proposal quality and the projected local development pipeline.');
+  card(s,.65,2.3,2.9,3.5,'Access','Community members assisted, ideas registered and consultations completed.');
+  card(s,3.7,2.3,2.9,3.5,'Development','Feasibility assessments completed and proposals developed or redesigned.');
+  card(s,6.75,2.3,2.9,3.5,'Submission','Proposals submitted, applicants presented and outcomes recorded.');
+  card(s,9.8,2.3,2.9,3.5,'Projected impact','Local jobs, youth opportunities, female employment and skills-development opportunities.'); footer(s,n++);
+
+  s=pptx.addSlide(); base(s,'11 • Operational Toolkit','Standard documents required before implementation.','Consistent templates create a transparent and repeatable process rather than an informal, case-by-case system.');
+  card(s,.65,2.25,3.8,3.7,'Community intake','Programme information notice, expression of interest form, applicant registration form, NDA and consent-to-share form.');
+  card(s,4.77,2.25,3.8,3.7,'Assessment','Initial idea assessment, preliminary feasibility screening tool, feasibility template, community-impact tool and KPI framework.');
+  card(s,8.89,2.25,3.8,3.7,'Development & control','Compliance checklist, affordability template, quotation register, proposal template, applicant sign-off, submission register and outcome register.');
+  footer(s,n++);
+
+  s=pptx.addSlide(); s.background={color:'071827'};
+  s.addText('Proposed implementation',{x:.8,y:.8,w:4,h:.3,fontSize:10,bold:true,color:C.cyan,charSpacing:1.2,margin:0});
+  s.addText('Begin with alignment, then launch a controlled intake process.',{x:.8,y:1.35,w:10.8,h:1.2,fontSize:30,bold:true,color:C.white,margin:0,fit:'shrink'});
+  s.addText('Agree on the liaison function • Define Infinity’s assistance parameters • Finalise eligibility and assessment criteria • Conclude the SLA • Develop standard templates • Communicate expectations • Open community intake',{x:.82,y:3.05,w:10.8,h:1.2,fontSize:15,color:'C7D6E2',margin:0,breakLine:false,fit:'shrink'});
+  s.addText('Final approval, funding and implementation remain with Infinity.',{x:.82,y:5.35,w:10.8,h:.55,fontSize:18,bold:true,color:C.white,margin:0});
+  s.addText('Breyton Nicola Philander  •  Proposed Proposal Writing and Project Feasibility Assessment Liaison',{x:.82,y:6.55,w:10.8,h:.3,fontSize:9,color:'BFD0DC',margin:0});
+
+  await pptx.writeFile({fileName:'Loeriesfontein_Community_Proposal_Programme_2026_2027.pptx'});
+  status('PowerPoint generated.');
+}
+</script>
+
+</body>
+</html>
